@@ -855,16 +855,20 @@ app.get("/api/admin/messages", verifyToken, adminOnly, async (req, res) => {
  // Connect MongoDB and start server
 async function startServer() {
     try {
-        if (!process.env.MONGO_URI) {
-            throw new Error("MONGO_URI is missing from .env");
-        }
+       if (!process.env.MONGO_URL) {
+         throw new Error("MONGO_URL is missing from environment variables");
+       }
 
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log("MongoDB connected successfully!");
+       await mongoose.connect(process.env.MONGO_URL);
+       console.log("MongoDB connected successfully!");
 
-        app.listen(3000, () => {
-            console.log("Server running at http://localhost:3000");
-        });
+       const PORT = process.env.PORT || 3000;
+
+       app.listen(PORT, () => {
+         console.log(`Server running on port ${PORT}`);
+       });
+
+
     } catch (error) {
         console.error("Connection failed:", error.message);
     }
