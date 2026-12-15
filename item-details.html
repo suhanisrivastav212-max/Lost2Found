@@ -191,7 +191,7 @@
 
             try {
                 const response = await fetch(
-                    `http://localhost:3000/api/items/${encodeURIComponent(itemId)}`
+                    `https://lost2found-h3kl.onrender.com /api/items/${encodeURIComponent(itemId)}`
                 );
 
                 if (!response.ok) {
@@ -203,7 +203,7 @@
                 const imageUrl = item.image
                     ? (item.image.startsWith("http")
                         ? item.image
-                        : `http://localhost:3000${item.image}`)
+                        : `https://lost2found-h3kl.onrender.com ${item.image}`)
                     : "";
 
                 container.innerHTML = `

@@ -243,7 +243,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:3000/api/messages"
+                    "https://lost2found-h3kl.onrender.com /api/messages"
                 );
 
                 if (!response.ok) {
@@ -318,7 +318,7 @@ messages.forEach(function(message) {
             try {
 
                 const response = await fetch(
-                    `http://localhost:3000/api/messages/${message._id}/read`,
+                    `https://lost2found-h3kl.onrender.com /api/messages/${message._id}/read`,
                     {
                         method: "PATCH"
                     }

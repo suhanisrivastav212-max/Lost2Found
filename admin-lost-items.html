@@ -471,7 +471,7 @@ td {
 
 <script>
 
-const ITEMS_API = "http://localhost:3000/api/admin/items";
+const ITEMS_API = "https://lost2found-h3kl.onrender.com /api/admin/items";
 let lostItems = [];
 
 async function loadLostItems() {
@@ -676,7 +676,7 @@ function displayItems(items) {
             if (item.image) {
                 image.src = item.image.startsWith("http")
                     ? item.image
-                    : "http://localhost:3000" + (
+                    : "https://lost2found-h3kl.onrender.com " + (
                         item.image.startsWith("/")
                             ? item.image
                             : "/" + item.image
@@ -748,7 +748,7 @@ function showDetails(item) {
 
         image.src = item.image.startsWith("http")
             ? item.image
-            : "http://localhost:3000" + (
+            : "https://lost2found-h3kl.onrender.com " + (
                 item.image.startsWith("/")
                     ? item.image
                     : "/" + item.image
